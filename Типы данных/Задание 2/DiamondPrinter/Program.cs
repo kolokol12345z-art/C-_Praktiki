@@ -1,0 +1,1 @@
+DiamondPrinter.PrintDiamond(5);
