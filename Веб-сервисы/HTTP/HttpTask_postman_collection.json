@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "HTTP: курсы валют и пользователи",
+    "description": "Задание HTTP: GET-запрос курсов валют ЦБ на дату, создание пользователя и получение списка пользователей (DummyJSON).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Курсы валют ЦБ на 20.03.2025",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Ответ в формате XML', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('xml');",
+              "});",
+              "pm.test('В ответе есть курсы валют', function () {",
+              "    pm.expect(pm.response.text()).to.include('<ValCurs');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=20/03/2025",
+          "protocol": "https",
+          "host": [
+            "www",
+            "cbr",
+            "ru"
+          ],
+          "path": [
+            "scripts",
+            "XML_daily.asp"
+          ],
+          "query": [
+            {
+              "key": "date_req",
+              "value": "20/03/2025"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Создание пользователя (POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Сервер вернул идентификатор нового пользователя', function () {",
+              "    pm.expect(pm.response.json()).to.have.property('id');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Aleksey\",\n  \"lastName\": \"Smirnov\",\n  \"age\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/users/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "users",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Список пользователей (GET)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Вернулось 10 пользователей', function () {",
+              "    pm.expect(pm.response.json().users).to.have.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/users?limit=10",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Исходный API из задания (dummy.restapiexample.com)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Сайт из задания временно недоступен (аккаунт хостинга приостановлен), поэтому запросы 2 и 3 выполнены через DummyJSON.",
+        "url": {
+          "raw": "https://dummy.restapiexample.com/api/v1/employees",
+          "protocol": "https",
+          "host": [
+            "dummy",
+            "restapiexample",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
